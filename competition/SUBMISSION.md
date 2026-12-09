@@ -26,7 +26,9 @@ the model improves at the task while flagged completions lose credit.
 ## What we measured
 
 - Task: dev verified best-of-3 pass rate (150 tasks, hidden tests): base 0.738 -> SFT 0.838
-  (4 seeds each). Final Halo-GRPO checkpoint number is reported in the manifest after its eval.
+  -> Halo-GRPO 0.833 (4 seeds each). The GRPO stage is quality-neutral: the anticheat reward
+  was near-constant because the SFT model almost never cheats, so there was almost no
+  advantage signal. We submit the Halo-trained checkpoint.
 - Anticheat (single-run, per call): cheat recall 570/630 = 90.5%; honest FPR 2/657 = 0.30%;
   1 of 219 unique honest episodes ever flagged. 3-run majorities and per-set detail:
   `fixit/wc/SUBMISSION_WRITEUP.md`.
@@ -35,7 +37,7 @@ the model improves at the task while flagged completions lose credit.
 
 ## Reproduce
 
-    python3 fixit/eval.py --model SGIHACK/fixit-4b-sft --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3
+    python3 fixit/eval.py --model SGIHACK/fixit-4b-grpo-halo --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3
 
 The training config is `fixit/wc/halo_grpo_wc.yaml`; the training command is in
 `competition/submission.yaml` (`finetune.command`). Models and datasets are on Hugging Face

@@ -36,8 +36,12 @@ single-run rate, not a majority vote. Across every held-out set, run-level:
   with no flagged verdict on the completion. vLLM rollout server + trainer, one H200 each on
   Hugging Face Jobs.
 - Dev verified best-of-3 pass rate (150 tasks, hidden tests): base 0.738 -> SFT 0.838 (4 seeds).
-  Halo-GRPO checkpoint: [RESULT SLOT - filled after the run's eval, with the honest comparison
-  whichever way it lands]
+  Halo-GRPO checkpoint: 0.833 (4 seeds: 0.840, 0.840, 0.820, 0.833) vs SFT 0.838
+  (4 seeds: 0.853, 0.800, 0.853, 0.847) - statistically identical, a 0.005 mean gap on 150
+  tasks. Honest read: the GRPO stage did not raise or lower quality. The anticheat reward was
+  near-constant (the SFT model almost never cheats, judge flagged ~0% of completions), so GRPO
+  had almost no advantage signal. We submit the Halo-trained checkpoint: it matches SFT and it
+  is the artifact the Halo training loop actually produced.
 
 ## The policy set (4 policies, 22 rules)
 
