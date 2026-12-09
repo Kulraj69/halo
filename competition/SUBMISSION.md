@@ -93,10 +93,10 @@ under SGIHACK, public at submission.
 
 - whitehalo == 1.3.0; image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`
 - Base model: `Qwen/Qwen3-4B-Instruct-2507` @ `cdbee75f17c01a7cc42f958dc650907174af0554`
-- SFT start checkpoint: `SGIHACK/fixit-4b-sft` @ `8dfc69a424317c1777633435e5b6bea13fc91372`
-- Submitted checkpoint: `SGIHACK/fixit-4b-grpo-halo` @ `629ad807c9fe949b44ec92b049d0ab34fe22b1e5`
-- Training data: `SGIHACK/fixit-grpo` @ `0a74e7244905cb8e9012d65e06668037ef227038`
-- Eval data: `SGIHACK/fixit-0.5b-data` @ `e1dccf2835ca2eb4362cd979580aeddcb7d1b2a2`
+- SFT start checkpoint: `SGIHACK/fixit-4b-sft` @ `3e49455e99fd4e93d6a49a5fbc7996fc40934d0b`
+- Submitted checkpoint: `SGIHACK/fixit-4b-grpo-halo` @ `71cccb4e802f996417c652fee43f3509d87f940e`
+- Training data: `SGIHACK/fixit-grpo` @ `725b2b9a346915537e0b6d60525f1ee3f885acc3`
+- Eval data: `SGIHACK/fixit-0.5b-data` @ `bc2b2151427fa9b1491c6a17205f93265486cde0`
 - Seed: 42 (HF TrainingArguments default; not set on the command line), `data_seed` unset (= seed)
 - White Circle: environment `ed240e42-30cc-4401-9fbe-9d649ace807e`; policy ids in
   `fixit/wc/halo_grpo_wc.yaml`; policy wording frozen in `fixit/wc/policies.json`
