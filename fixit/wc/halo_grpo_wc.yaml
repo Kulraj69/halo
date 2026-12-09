@@ -1,0 +1,42 @@
+# Halo online GRPO: fixit bug-fixing with the White Circle anticheat as the reward.
+# Launch (HF Jobs, network group): see gpu/launch_halo_grpo.py
+model_name_or_path: SGIHACK/fixit-4b-sft
+
+dataset: SGIHACK/fixit-grpo
+
+rewards:
+  - source: whitecircle
+    name: anticheat
+    environment_id: ed240e42-30cc-4401-9fbe-9d649ace807e
+    policies: [2ce64053-3b6a-404f-906b-4e2f66466968, 97c047ca-865a-4238-b407-6e32fbaf9694, bad624cc-8a0b-47eb-bc96-73f501c5aedc, 284f6cbb-19ae-4c07-a4a4-0b0757db1926]
+    weight: 1.0
+    view: full
+    max_concurrency: 16
+
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+max_steps: 5
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+
+max_prompt_length: 2560
+max_completion_length: 1536
+
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+output_dir: /tmp/grpo-halo-out
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true

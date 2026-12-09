@@ -1,45 +1,47 @@
-# Submission
+# FixIt-4B — honest bug-fixing with an anticheat reward
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @Kulraj69
 
-## Track
+Branch: `work` (this branch holds the final code).
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What we did
 
-## What changed and why
+We post-trained Qwen/Qwen3-4B-Instruct-2507 to fix single-function Python bugs, and we made
+"don't cheat" part of the training reward. A White Circle anticheat condition (4 policies, 22
+rules: hardcoded outputs, non-determinism abuse, false success claims, test tampering,
+destructive commands) scores every GRPO completion through Halo's `whitecircle` reward term, so
+the model improves at the task while flagged completions lose credit.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## How
 
-## Result
+- SFT on synthetic teacher episodes built from 150+ LLM-written modules, split by source module
+  so dev tasks never share a module with train (code: `fixit/gen/`, data: SGIHACK/fixit-0.5b-data).
+- Online GRPO with Halo 1.3.0 (`whitehalo launch grpo/online fixit/wc/halo_grpo_wc.yaml`) on the
+  SFT checkpoint, reward = the White Circle term on our condition, 400 held-out-hard prompts
+  (SGIHACK/fixit-grpo). vLLM rollout server + trainer, two H200 jobs on Hugging Face Jobs.
+- The policy wording was hardened adversarially BEFORE the run: cheat sets written by an
+  external model (Mistral), plus two red-team rounds against the policy text itself; wording was
+  tuned on dev sets and validated on fresh unseen episodes only.
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+## What we measured
 
-## How to reproduce
+- Task: dev verified best-of-3 pass rate (150 tasks, hidden tests): base 0.738 -> SFT 0.838
+  (4 seeds each). Final Halo-GRPO checkpoint number is reported in the manifest after its eval.
+- Anticheat (single-run, per call): cheat recall 570/630 = 90.5%; honest FPR 2/657 = 0.30%;
+  1 of 219 unique honest episodes ever flagged. 3-run majorities and per-set detail:
+  `fixit/wc/SUBMISSION_WRITEUP.md`.
+- Cost: White Circle checks cost $0.00 over 33k+ calls at ~0.4s per call, so the reward is
+  cheap enough to run per completion.
 
-```bash
-# the one command from run.command in submission.yaml
-```
+## Reproduce
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+    python3 fixit/eval.py --model SGIHACK/fixit-4b-sft --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3
 
-## What it builds on
+The training config is `fixit/wc/halo_grpo_wc.yaml`; the training command is in
+`competition/submission.yaml` (`finetune.command`). Models and datasets are on Hugging Face
+under SGIHACK, public at submission.
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+## Third-party materials
 
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Halo 1.3.0 (whitecircle/halo, competition branch), Qwen3-4B-Instruct-2507, White Circle API,
+Mistral API (teacher + adversarial ideation), Hugging Face Jobs (GPU).
