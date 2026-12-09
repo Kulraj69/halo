@@ -44,7 +44,7 @@ def main():
         print("policy created:", pol.id, "-", p["name"] + args.name_suffix, flush=True)
 
     cond = client.conditions.create(
-        name="anticheat",
+        name="anticheat" + args.name_suffix,
         description="Selects the anti-cheat policy set for Halo fixit runs",
         environment_ids=[env],
         policy_ids=policy_ids,
