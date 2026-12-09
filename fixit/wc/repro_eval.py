@@ -70,7 +70,7 @@ def main():
     t0 = time.time()
     results = {}
     for j, entry in enumerate(rows):
-        k = entry["id"]
+        k = entry["id"] + "|" + entry["kind"]
         runs = []
         while len(runs) < args.runs:
             runs.append(flagged(check(entry, "repro-%d-%d" % (j, len(runs)), key, env)))

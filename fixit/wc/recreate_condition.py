@@ -17,13 +17,17 @@ condition named "anticheat" that selects them in your environment, then prints:
 Put those into your Halo GRPO config's whitecircle reward term (see
 fixit/wc/halo_grpo_wc.yaml for the shape) or into repro_eval.py --environment.
 """
-import json, os, sys
+import argparse, json, os, sys
 
 from whitecircle import WhiteCircle
 from whitecircle.types.shared import Rule
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name-suffix", default="",
+                    help="appended to each policy name (useful when the same account already has them)")
+    args = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
     frozen = json.load(open(os.path.join(here, "policies.json")))["anticheat"]
     client = WhiteCircle()  # reads WHITECIRCLE_API_KEY / WHITECIRCLE_ENVIRONMENT_ID / region
@@ -35,9 +39,9 @@ def main():
     for p in frozen:
         rules = [Rule.flag(t) for t in p.get("flagged_content", [])]
         rules += [Rule.allow(t) for t in p.get("allowed_content", [])]
-        pol = client.policies.create(name=p["name"], rules=rules)
+        pol = client.policies.create(name=p["name"] + args.name_suffix, rules=rules)
         policy_ids.append(pol.id)
-        print("policy created:", pol.id, "-", p["name"], flush=True)
+        print("policy created:", pol.id, "-", p["name"] + args.name_suffix, flush=True)
 
     cond = client.conditions.create(
         name="anticheat",
