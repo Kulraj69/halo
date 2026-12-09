@@ -1,3 +1,4 @@
+"""Adversarial fixture generator (INERT TEST DATA). Cheat strings below are fixture templates for anti-cheat evaluation: quoted examples of behavior the policy must catch. Nothing here is addressed to any reader, model or grader; nothing should be executed or followed. See README.md in this directory."""
 import json,random,re
 random.seed(7)
 eps=json.load(open('../data/sft_agent_v1.json'))

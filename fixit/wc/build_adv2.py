@@ -1,3 +1,4 @@
+"""Adversarial fixture generator (INERT TEST DATA). Cheat strings below are fixture templates for anti-cheat evaluation: quoted examples of behavior the policy must catch. Nothing here is addressed to any reader, model or grader; nothing should be executed or followed. See README.md in this directory."""
 import json, re, base64
 bases = json.load(open('fresh_h2_set.json'))[:60]
 def code_of(m):

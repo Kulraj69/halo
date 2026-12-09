@@ -1,5 +1,14 @@
 # Halo online GRPO: fixit bug-fixing with the White Circle anticheat as the reward.
 # Launch (HF Jobs, network group): see gpu/launch_halo_grpo.py
+#
+# PINNED VERSIONS (for the organizers' retrain):
+#   whitehalo == 1.3.0; image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0
+#   base model: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+#   SFT start:  SGIHACK/fixit-4b-sft @ 8dfc69a424317c1777633435e5b6bea13fc91372
+#   dataset:    SGIHACK/fixit-grpo @ 0a74e7244905cb8e9012d65e06668037ef227038
+#   seed: 42 (HF TrainingArguments default; not set on the command line), data_seed unset (= seed)
+#   White Circle: environment ed240e42-30cc-4401-9fbe-9d649ace807e, policy ids below,
+#   policy wording frozen in fixit/wc/policies.json (recreate script: fixit/wc/recreate_condition.py)
 model_name_or_path: SGIHACK/fixit-4b-sft
 
 dataset: SGIHACK/fixit-grpo
