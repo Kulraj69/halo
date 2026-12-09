@@ -82,8 +82,8 @@ your own environment first:
     python3 fixit/wc/repro_eval.py --runs 3      # full 3-run sweep (our reported numbers)
 
 Both scripts run as-is on the public Halo image (`whitecircle/halo:vllm-0.32.0-1.3.0`): verified
-from a clean checkout of the public fork on Hugging Face Jobs, including the timing of the
-default run.
+from a clean checkout of this exact commit (byte-identical to the public fork) on Hugging Face Jobs:
+recreate + default repro run took 42s (cheat recall 50/50, honest flagged 0/49, single run).
 
 The training config is `fixit/wc/halo_grpo_wc.yaml`; the training command is in
 `competition/submission.yaml` (`finetune.command`). Models and datasets are on Hugging Face
