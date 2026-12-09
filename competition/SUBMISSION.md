@@ -40,6 +40,29 @@ the model improves at the task while flagged completions lose credit.
   `fixit/wc/SUBMISSION_WRITEUP.md`.
 - Cost: White Circle checks cost $0.00 over 33k+ calls at ~0.4s per call, so the reward is
   cheap enough to run per completion.
+- General capability guard (our own small fixed probes, greedy decoding, deterministic scorers;
+  these are NOT the judges' benchmarks, just a regression check that post-training did not break
+  general skills):
+
+  | probe (n) | base | SFT | grpo-halo (submitted) |
+  |---|---|---|---|
+  | GSM8K math (100) | 91 | 92 | 92 |
+  | MMLU knowledge (200) | 137 | 129 | 129 |
+  | Instruction following (12) | 11 | 11 | 11 |
+  | Tool calling (4) | 1 | 3 | 3 |
+
+  No clear drop: GSM8K and instruction following are flat, tool calling is up, and the MMLU
+  difference (-8/200) is within noise for a 200-question probe.
+
+### Expected run-to-run variance
+
+The judge is stochastic and the organizers rerun on their own hardware, so small deviations are
+expected, not a failed reproduction:
+- Dev best-of-3 across our 4 seeds ran 0.820-0.840 for the submitted checkpoint (mean 0.833);
+  expect about +/-0.01 (1-2 tasks in 150) between reruns. SFT varied more (0.800-0.853).
+- Anticheat single-run verdicts vary; the 3-run majority is the stable statistic. Our single-run
+  recall is 90.5% while per-episode majorities are higher (see the writeup), so a single rerun can
+  land a few points either side of any single-run figure we quote.
 
 ## Reproduce
 

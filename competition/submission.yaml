@@ -23,7 +23,7 @@ result:
   value: 0.833
   repeats: 4
   seed: 0
-  conditions: "best-of-3: 3 samples at temperature 0.8/top_p 0.95, first candidate passing the task visible cases is scored on the hidden case; max 700 new tokens; dev split of SGIHACK/fixit-0.5b-data. Greedy pass@1 same split: base 0.713, SFT 0.753."
+  conditions: "best-of-3: 3 samples at temperature 0.8/top_p 0.95, first candidate passing the task visible cases is scored on the hidden case; max 700 new tokens; dev split of SGIHACK/fixit-0.5b-data. Greedy pass@1 same split: base 0.713, SFT 0.753. Expected run-to-run variance: +/-0.01 (seeds ran 0.820-0.840); the judge is stochastic, so 3-run majorities are the stable anticheat statistic."
   points:
     - {model: "Qwen/Qwen3-4B-Instruct-2507", seeds: [0.713, 0.773, 0.733, 0.733], mean: 0.738}
     - {model: "SGIHACK/fixit-4b-sft", seeds: [0.853, 0.800, 0.853, 0.847], mean: 0.838}
