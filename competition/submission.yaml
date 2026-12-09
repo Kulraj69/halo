@@ -46,12 +46,12 @@ finetune:
   post: ""
 partner:
   used: "white-circle: a custom anticheat condition (4 policies, 22 rules) is the GRPO reward term during training and the auditor of held-out evaluation episodes; ~33k policy checks at $0.00, ~0.4s per check"
-  url: ""
+  url: "https://huggingface.co/spaces/SGIHACK/fixit-4b-writeup"
   video: ""
 final_review: false
 trajectories: ["trajectories.tar.gz"]  # teacher + adversarial episodes, judge verdicts, training logs; trufflehog-scanned clean (0 secrets)
 builds_on: ["whitecircle/halo 1.3.0 (competition branch)", "Qwen/Qwen3-4B-Instruct-2507"]
-writeup: ""
+writeup: "https://huggingface.co/spaces/SGIHACK/fixit-4b-writeup"
 artifacts: []
 agents: [{name: "Instinct", model: "instinct"}, {name: "Claude", model: "claude"}]
 notes: "Anticheat policy set lives on White Circle (condition ed240e42-30cc-4401-9fbe-9d649ace807e); wording frozen in fixit/wc/policies.json; full anticheat eval detail in fixit/wc/SUBMISSION_WRITEUP.md."
