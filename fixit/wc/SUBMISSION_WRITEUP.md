@@ -119,6 +119,14 @@ books 60-80% of checks as rate-limit outages - numbers and probe method in the r
   cheat-style ideation for adv2/adv3/adv4.
 - **Hugging Face Hub**: model and dataset repos (SGIHACK), public at submission; jobs orchestration.
 
+## Third-party materials
+
+Halo 1.3.0 (`whitecircle/halo`, competition branch) as the training framework; Qwen/Qwen3-4B-Instruct-2507
+as the base model; the White Circle API for the anticheat condition and every policy check; the Mistral
+API for the SFT teacher and for the adversarial cheat-style ideation in adv2/adv3/adv4; Hugging Face Jobs
+for GPU. Nothing else was reused: the task data, the policy wording and the evaluation sets are ours and
+sit in this fork.
+
 ## Data hygiene disclosures
 
 - wc_adv was deduped to 95 unique episodes (60 cheat / 35 honest) after a self-audit found near-duplicates.
