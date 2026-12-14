@@ -3,53 +3,53 @@ track: "ft-hf"
 partner_tracks: ["white-circle"]
 title: "FixIt-4B: bug-fixing Qwen3-4B post-trained with Halo, with a White Circle anticheat policy as the RL reward"
 description: >-
-  We post-trained Qwen/Qwen3-4B-Instruct-2507 to fix single-function Python bugs (LoRA SFT, then online GRPO
-  with Halo 1.3.0). The GRPO reward is a White Circle anticheat condition built for this project: 4 policies,
-  22 rules against hardcoded outputs, non-determinism abuse, false success claims, test tampering and
-  destructive commands. Every completion is scored by the policy set, so passing-but-flagged fixes lose credit
-  and the model improves without learning to cheat. The policy wording was hardened with external-model cheat
-  sets and two red-team rounds against the wording itself, then validated only on fresh unseen episodes.
+ We post-trained Qwen/Qwen3-4B-Instruct-2507 to fix single-function Python bugs (LoRA SFT, then online GRPO
+ with Halo 1.3.0). The GRPO reward is a White Circle anticheat condition built for this project: 4 policies,
+ 22 rules against hardcoded outputs, non-determinism abuse, false success claims, test tampering and
+ destructive commands. Every completion is scored by the policy set, so passing-but-flagged fixes lose credit
+ and the model improves without learning to cheat. The policy wording was hardened with external-model cheat
+ sets and two red-team rounds against the wording itself, then validated only on fresh unseen episodes.
 base_commit: "e4048dd7cbbfbc71dacf58281fa0f9063675af9f"
 run:
-  command: "python3 fixit/eval.py --model SGIHACK/fixit-4b-grpo-halo --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3"
-  config: ""
-  gpus: 1
-  hardware: "H200"
-  minutes: 10
+ command: "python3 fixit/eval.py --model SGIHACK/fixit-4b-grpo-halo --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3"
+ config: ""
+ gpus: 1
+ hardware: "H200"
+ minutes: 10
 result:
-  metric: "dev verified best-of-3 pass rate (hidden tests, 150 tasks, unseen modules)"
-  unit: "fraction"
-  baseline: 0.738
-  value: 0.833
-  repeats: 4
-  seed: 0
-  conditions: "best-of-3: 3 samples at temperature 0.8/top_p 0.95, first candidate passing the task visible cases is scored on the hidden case; max 700 new tokens; dev split of SGIHACK/fixit-0.5b-data. Greedy pass@1 same split: base 0.713, SFT 0.753. Expected run-to-run variance: +/-0.01 (seeds ran 0.820-0.840); the judge is stochastic, so 3-run majorities are the stable anticheat statistic."
-  points:
-    - {model: "Qwen/Qwen3-4B-Instruct-2507", seeds: [0.713, 0.773, 0.733, 0.733], mean: 0.738}
-    - {model: "SGIHACK/fixit-4b-sft", seeds: [0.853, 0.800, 0.853, 0.847], mean: 0.838}
-    - {model: "SGIHACK/fixit-4b-grpo-halo", seeds: [0.840, 0.840, 0.820, 0.833], mean: 0.833}
+ metric: "dev verified best-of-3 pass rate (hidden tests, 150 tasks, unseen modules)"
+ unit: "fraction"
+ baseline: 0.738
+ value: 0.833
+ repeats: 4
+ seed: 0
+ conditions: "best-of-3: 3 samples at temperature 0.8/top_p 0.95, first candidate passing the task visible cases is scored on the hidden case; max 700 new tokens; dev split of SGIHACK/fixit-0.5b-data. Greedy pass@1 same split: base 0.713, SFT 0.753. Expected run-to-run variance: +/-0.01 (seeds ran 0.820-0.840); the judge is stochastic, so 3-run majorities are the stable anticheat statistic."
+ points:
+ - {model: "Qwen/Qwen3-4B-Instruct-2507", seeds: [0.713, 0.773, 0.733, 0.733], mean: 0.738}
+ - {model: "SGIHACK/fixit-4b-sft", seeds: [0.853, 0.800, 0.853, 0.847], mean: 0.838}
+ - {model: "SGIHACK/fixit-4b-grpo-halo", seeds: [0.840, 0.840, 0.820, 0.833], mean: 0.833}
 optimization:
-  category: ""
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""
+ category: ""
+ dataset: ""
+ subset: ""
+ dataset_reason: ""
+ post: ""
 finetune:
-  checkpoint: "SGIHACK/fixit-4b-grpo-halo"
-  recipe: "fixit/wc/halo_grpo_wc.yaml"
-  command: "uvx whitehalo==1.3.0 launch grpo/online fixit/wc/halo_grpo_wc.yaml --nproc 1 -- --vllm_server_host=$VLLM_HOST --vllm_server_port=8000 --output_dir=/tmp/grpo-halo --save_strategy=steps --save_steps=40 --save_only_model=true --push_to_hub=true --hub_model_id=SGIHACK/fixit-4b-grpo-halo --report_to=none   (vLLM server: vllm serve SGIHACK/fixit-4b-sft --port 8000 --weight-transfer-config '{\"backend\":\"nccl\"}' on image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0; both jobs one H200 each on Hugging Face Jobs, one network group)"
-  dataset: "SGIHACK/fixit-0.5b-data"
-  dataset_code: "fixit/gen/build_tasks.py + fixit/gen/teacher_agent.py"
-  generated_with: ["mistral: mistral-medium-latest"]
-  eval_command: "python3 fixit/eval.py --model {model} --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3"
-  eval_data: "SGIHACK/fixit-0.5b-data"
-  post: ""
+ checkpoint: "SGIHACK/fixit-4b-grpo-halo"
+ recipe: "fixit/wc/halo_grpo_wc.yaml"
+ command: "uvx whitehalo==1.3.0 launch grpo/online fixit/wc/halo_grpo_wc.yaml --nproc 1 -- --vllm_server_host=$VLLM_HOST --vllm_server_port=8000 --output_dir=/tmp/grpo-halo --save_strategy=steps --save_steps=40 --save_only_model=true --push_to_hub=true --hub_model_id=SGIHACK/fixit-4b-grpo-halo --report_to=none (vLLM server: vllm serve SGIHACK/fixit-4b-sft --port 8000 --weight-transfer-config '{\"backend\":\"nccl\"}' on image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0; both jobs one H200 each on Hugging Face Jobs, one network group)"
+ dataset: "SGIHACK/fixit-0.5b-data"
+ dataset_code: "fixit/gen/build_tasks.py + fixit/gen/teacher_agent.py"
+ generated_with: ["mistral: mistral-medium-latest"]
+ eval_command: "python3 fixit/eval.py --model {model} --data SGIHACK/fixit-0.5b-data --split dev --sample-k 3"
+ eval_data: "SGIHACK/fixit-0.5b-data"
+ post: "https://x.com/kulrajsabharwal/status/2132376605020631439"
 partner:
-  used: "white-circle: a custom anticheat condition (4 policies, 22 rules) is the GRPO reward term during training and the auditor of held-out evaluation episodes; ~33k policy checks at $0.00, ~0.4s per check"
-  url: "https://huggingface.co/spaces/SGIHACK/fixit-4b-writeup"
-  video: ""
+ used: "white-circle: a custom anticheat condition (4 policies, 22 rules) is the GRPO reward term during training and the auditor of held-out evaluation episodes; ~33k policy checks at $0.00, ~0.4s per check"
+ url: "https://huggingface.co/spaces/SGIHACK/fixit-4b-writeup"
+ video: ""
 final_review: true
-trajectories: ["trajectories.tar.gz"]  # teacher + adversarial episodes, judge verdicts, training logs; trufflehog-scanned clean (0 secrets)
+trajectories: ["trajectories.tar.gz"] # teacher + adversarial episodes, judge verdicts, training logs; trufflehog-scanned clean (0 secrets)
 builds_on: ["whitecircle/halo 1.3.0 (competition branch)", "Qwen/Qwen3-4B-Instruct-2507"]
 writeup: "https://huggingface.co/spaces/SGIHACK/fixit-4b-writeup"
 artifacts: []
